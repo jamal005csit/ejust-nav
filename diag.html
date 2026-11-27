@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Diagnostics</title>
+    <link rel="stylesheet" href="css/app.css">
+    <script type="importmap">
+    {"imports":{
+     "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+     "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }}
+    </script>
+    <script>window.addEventListener('error',e=>{document.getElementById('out').textContent+='\n❌ WINDOW ERROR: '+(e.message||e.error);});</script>
+    </head><body style="overflow:auto;padding:20px"><h1>Diagnostics</h1><pre id="out">Running…</pre>
+    <script type="module">
+    const out=document.getElementById('out'); const log=m=>out.textContent+='\n'+m; out.textContent='';
+    const check=async(name,fn)=>{ try{ const r=await fn(); log(`✅ ${name}${r?' — '+r:''}`); return true; }catch(e){ log(`❌ ${name}\n   ${e.stack||e.message}`); return false; } };
+    await check('fetch data/buildings.json',async()=>{ const r=await fetch('data/buildings.json'); if(!r.ok) throw new Error('HTTP '+r.status); return r.status; });
+    await check('fetch+parse data/building10.json',async()=>{ const r=await fetch('data/building10.json'); if(!r.ok) throw new Error('HTTP '+r.status+' — file missing or server not running from project root'); const j=await r.json(); return `${j.rooms.length} rooms, ${j.nodes.length} nodes`; });
+    let data=null;
+    await check('expandGraph + validate',async()=>{ const {loadBuilding,validateGraph}=await import('./js/data.js'); data=await loadBuilding('data/building10.json'); const v=validateGraph(data); if(v.disconnected.length) throw new Error('disconnected: '+v.disconnected.slice(0,5)); if(v.unreachableRooms.length) throw new Error('unreachable: '+v.unreachableRooms.slice(0,5)); return 'graph OK'; });
+    await check('A* Entrance → F2 faculty (shortest)',async()=>{ const {findRoute}=await import('./js/routing.js'); const r=findRoute(data,'ENTRANCE_MAIN','F2-FAC-N01_CENTER','shortest'); if(!r) throw new Error('no route'); return r.distanceM.toFixed(0)+' m via '+r.edges.map(e=>e.type).filter((v,i,a)=>a.indexOf(v)===i).join(','); });
+    await check('A* Accessible uses elevator, no stairs',async()=>{ const {findRoute}=await import('./js/routing.js'); const r=findRoute(data,'ENTRANCE_MAIN','F2-FAC-N01_CENTER','accessible'); if(!r||r.edges.some(e=>e.type==='stairs')) throw new Error('stairs used or no route'); return 'OK'; });
+    await check('Arabic search هيئه التدريس',async()=>{ const {searchRooms}=await import('./js/search.js'); const n=searchRooms(data.rooms,'هيئه التدريس','ar',3).length; if(!n) throw new Error('0 results'); return n+' results'; });
+    await check('CDN three.js loads',async()=>{ const T=await import('three'); return 'REVISION '+T.REVISION; });
+    await check('view3d.js + OrbitControls load',async()=>{ await import('./js/view3d.js'); return 'module OK (WebGL not tested here)'; });
+    log('\nDONE. If all ✅, open index.html. If 3D ❌ only, open index.html?2d=1');
+    </script></body></html>

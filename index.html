@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E-JUST Indoor Navigation — Building 10</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+    {"imports":{
+     "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+     "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }}
+    </script>
+    <script>
+    /* Shows module errors ON the page instead of a silent blank screen */
+    window.addEventListener('error', e => {
+      const l = document.getElementById('loading');
+      if (l) l.innerHTML = '<p style="color:#f87171;max-width:90vw;white-space:pre-wrap">ERROR: ' + (e.message || e.error) + '</p>';
+    });
+</script>
+</head>
+<body>
+<div id="loading" class="loading"><div class="spinner"></div><p data-i18n="loading">Loading Building 10…</p></div>
+<header class="topbar glass">
+  <div class="brand"><img src="assets/icon.svg" alt=""><div><strong>E-JUST</strong><span data-i18n="appTitle">Indoor Navigation</span></div></div>
+  <select id="buildingSel" aria-label="Building"></select>
+  <button id="themeBtn" class="iconbtn" aria-label="Theme">◐</button>
+  <button id="langBtn" class="iconbtn wide" aria-label="Language">عربي</button>
+</header>
+<main id="stage">
+  <div id="view3d" aria-label="3D map"></div>
+  <canvas id="miniMap" width="520" height="520" hidden></canvas>
+  <section class="searchCard glass" aria-label="Route planner">
+    <label class="field"><span data-i18n="from">From</span>
+      <input id="fromInput" autocomplete="off" data-i18n-ph="fromPh" placeholder="Entrance, room, …">
+      <div class="ac" id="fromAc" hidden></div></label>
+    <button id="locateBtn" class="chipbtn" data-i18n="useLocation">⌖ I am here</button>
+    <button id="swapBtn" class="iconbtn swap" aria-label="Swap">⇅</button>
+    <label class="field"><span data-i18n="to">To</span>
+      <input id="toInput" autocomplete="off" data-i18n-ph="toPh" placeholder="Search room number, Arabic or English name">
+      <div class="ac" id="toAc" hidden></div></label>
+    <div class="modes" role="radiogroup" aria-label="Route mode">
+      <button data-mode="shortest" class="mode active" data-i18n="shortest">Shortest</button>
+      <button data-mode="accessible" class="mode" data-i18n="accessible">Accessible only</button>
+      <button data-mode="avoidStairs" class="mode" data-i18n="avoidStairs">Avoid stairs</button>
+    </div>
+    <button id="routeBtn" class="primary" data-i18n="route">Find route</button>
+    <div class="popular"><span data-i18n="popular">Popular:</span>
+      <button data-pop="restroom" data-i18n="restrooms">Restrooms</button>
+      <button data-pop="entrance" data-i18n="entrance">Entrance</button>
+      <button data-pop="lecture_hall" data-i18n="lecture">Lecture hall</button>
+      <button data-pop="secretary" data-i18n="secretaries">Secretaries</button>
+    </div>
+  </section>
+  <section class="controls glass" aria-label="View controls">
+    <div class="row">
+      <label data-i18n="floor">Floor</label>
+      <select id="floorSel"><option value="all" data-i18n="all">All</option><option value="0">Ground</option><option value="1">Floor 1</option><option value="2">Floor 2</option></select>
+      <button id="topBtn" data-i18n="top">Top view</button>
+      <button id="perspBtn" class="active" data-i18n="view3d">3D view</button>
+      <button id="followBtn" aria-pressed="false" data-i18n="follow">Follow</button>
+      <button id="miniBtn" aria-pressed="false" data-i18n="miniMap">2D map</button>
+    </div>
+    <div class="row"><label data-i18n="explode">Explode floors</label>
+      <input id="explode" type="range" min="0" max="10" step="0.1" value="0"></div>
+    <div class="row"><label data-i18n="character">Character</label>
+      <select id="skinSel"></select>
+      <button id="playBtn" disabled>▶</button>
+      <button id="replayBtn" disabled data-i18n="replay">Replay</button>
+      <select id="speedSel" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+    <input id="progress" type="range" min="0" max="1000" value="0" disabled aria-label="Route progress">
+    <p id="nowStep" class="nowStep" aria-live="polite"></p>
+  </section>
+  <section id="sheet" class="sheet glass" aria-label="Route details">
+    <button id="sheetHandle" aria-expanded="false">⌃ <span data-i18n="steps">Route & steps</span></button>
+    <div id="summary" class="summary"><p class="empty" data-i18n="emptyRoute">Choose a start and destination, then tap “Find route”.</p></div>
+    <ol id="steps"></ol>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>

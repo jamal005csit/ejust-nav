@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Building Graph Editor — E-JUST</title><link rel="stylesheet" href="css/app.css">
+    <style>body{overflow:auto}.ed{display:grid;grid-template-columns:300px 1fr;gap:10px;padding:10px}
+    @media(max-width:760px){.ed{grid-template-columns:1fr}}canvas#edCanvas{background:#111;width:100%;height:70vh;touch-action:none;border-radius:12px}
+    .ed label{display:block;margin:.5rem 0}.ed input,.ed select{width:100%;min-height:40px}.ed .tools{display:flex;flex-wrap:wrap;gap:6px}
+    .ed button{min-height:40px}.sel{outline:2px solid var(--acc)}</style></head>
+    <body><header class="topbar glass"><strong>Node / Room Editor</strong>
+    <a href="index.html">← App</a> <a href="qr.html">QR codes</a> <a href="tests.html">Tests</a></header>
+    <main class="ed">
+    <aside class="glass panel">
+      <label>Building JSON <input id="fileIn" type="file" accept=".json"></label>
+      <label>Floor plan image <input id="imgIn" type="file" accept="image/*"></label>
+      <label>Floor <select id="edFloor"><option value="0">Ground</option><option value="1">Floor 1</option><option value="2">Floor 2</option></select></label>
+      <div class="tools" role="group" aria-label="Mode">
+        <button data-m="select" class="mbtn sel">Select / drag</button><button data-m="add" class="mbtn">Add node</button>
+        <button data-m="connect" class="mbtn">Connect</button><button data-m="polygon" class="mbtn">Polygon</button>
+        <button data-m="calibrate" class="mbtn">Calibrate</button></div>
+      <label>Node type <select id="nodeType"><option>junction</option><option>corridor</option><option>door</option>
+        <option>room_center</option><option>stairs</option><option>elevator</option><option>entrance</option></select></label>
+      <label>Link node to room <select id="nodeRoom"></select></label>
+      <button id="delBtn">Delete selected node / edge</button>
+      <hr><h3>Room</h3>
+      <label>Room <select id="roomSel"></select></label>
+      <label>Room number <input id="rNum" placeholder="B10-G-01"></label>
+      <label>Name (Arabic) <input id="rAr"></label><label>Name (English) <input id="rEn"></label>
+      <label>Type <input id="rType" placeholder="faculty | lab | secretary …"></label>
+      <button id="roomSave">Save room / create from form</button>
+      <button id="polyDone">Finish polygon → selected room</button>
+      <hr><h3>Scale calibration</h3>
+      <label>Real distance (m) between 2 clicked points <input id="calDist" type="number" step="0.1" value="6"></label>
+      <p id="calOut"></p><hr>
+      <button id="valBtn" class="primary">Validate graph</button><pre id="valOut" style="white-space:pre-wrap"></pre>
+      <button id="expBtn">Export JSON</button><button id="clearAuto">Clear autosave</button>
+    </aside>
+    <section><canvas id="edCanvas" width="1100" height="800"></canvas>
+    <p>Wheel = zoom · drag empty space = pan · drag node in Select mode = move · Connect: click two nodes · Polygon/Calibrate: click points, then finish/enter distance.</p></section>
+    </main><script type="module" src="js/editor.js"></script></body></html>

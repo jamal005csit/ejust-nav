@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Routing tests</title>
+    <link rel="stylesheet" href="css/app.css"></head><body style="overflow:auto;padding:20px">
+    <h1>A* / Search / Data tests</h1><p id="sum">Running…</p><pre id="out">Running…</pre>
+    <script type="module">
+    import {runAllTests} from './js/tests.js';
+    import {loadBuilding} from './js/data.js';
+    const out=document.getElementById('out'), sum=document.getElementById('sum');
+    try{
+      const data=await loadBuilding('data/building10.json');
+      const res=runAllTests(data);
+      out.textContent=res.map(t=>`${t.pass?'✅ PASS':'❌ FAIL'} ${t.name}${t.detail?' — '+t.detail:''}`).join('\n');
+      const ok=res.filter(t=>t.pass).length;
+      sum.textContent=`${ok}/${res.length} passed`;
+      sum.style.color=ok===res.length?'#22c55e':'#f87171';
+    }catch(e){ out.textContent='❌ '+e.stack; }
+    </script></body></html>
