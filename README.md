@@ -1,5 +1,11 @@
 # E-JUST Indoor Navigation — Building 10 pilot
 
+## Prototype Demo
+
+[![E-JUST Indoor Navigation Prototype Demo](https://drive.google.com/thumbnail?id=1tHhKLfajJGa_GBHdkjRpyhJpA9tVNHH8&sz=w1000)](https://drive.google.com/file/d/1tHhKLfajJGa_GBHdkjRpyhJpA9tVNHH8/view)
+
+> Click the thumbnail above to watch the full **EJUST_NAV_DEMO.mp4** prototype video on Google Drive.
+
 ## Run (no build step)
 1. Save the 3 plan images as assets/plans/b10-g.png, b10-f1.png, b10-f2.png
 2. Serve the folder (service workers need http, not file://):
