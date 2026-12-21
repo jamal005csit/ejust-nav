@@ -1,4 +1,4 @@
-# E-JUST Indoor Navigation — Building 10 pilot
+# E-JUST Indoor Navigation - Building 10 pilot
 
 ## Prototype Demo
 
